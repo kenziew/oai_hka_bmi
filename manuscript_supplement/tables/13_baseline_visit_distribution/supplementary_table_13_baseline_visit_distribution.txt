@@ -1,0 +1,6 @@
+OAI Visit	Time From Enrollment	Limbs, n	%	Participants, n
+V01	12 months	2,424	40.9%	1,263
+V03	24 months	2,052	34.6%	1,070
+V05	36 months	1,253	21.1%	755
+V06	48 months	201	3.4%	104
+Total		5,930	100%	3,191

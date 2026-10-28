@@ -1,5 +1,42 @@
-.DS_Store
-.Rhistory
-.RData
-.Rproj.user
-output/
+# Public repository allowlist
+/*
+!/.gitignore
+!/README.md
+!/updated_analyses/
+!/manuscript_supplement/
+
+# Private manuscript submission packages and revision history
+/submissions/
+
+# Operating-system and local application files
+**/.DS_Store
+**/.Rhistory
+**/.RData
+**/.Rproj.user/
+**/__pycache__/
+
+# Main-analysis files that require non-public source data
+/updated_analyses/platform_effects/
+/updated_analyses/output/*.svg
+
+# Non-public supplement working files
+/manuscript_supplement/**/README.md
+/manuscript_supplement/tables/04_uncorrected_model_coefficients/R2R_tables/
+
+# Validation and scanner-correction source data are not part of the paper cohort.
+# Keep their generator code public, but retain only final publication outputs.
+/manuscript_supplement/tables/01_automated_vs_manual/*
+!/manuscript_supplement/tables/01_automated_vs_manual/analyze_automated_vs_manual.py
+!/manuscript_supplement/tables/01_automated_vs_manual/table_s1_automated_vs_manual.txt
+/manuscript_supplement/tables/02_scanner_platform_offsets/*
+!/manuscript_supplement/tables/02_scanner_platform_offsets/make_table.R
+!/manuscript_supplement/tables/02_scanner_platform_offsets/supplementary_table_2_scanner_platform_offsets.txt
+/manuscript_supplement/figures/02_scanner_correction_trajectories/*
+!/manuscript_supplement/figures/02_scanner_correction_trajectories/make_figure.py
+!/manuscript_supplement/figures/02_scanner_correction_trajectories/supplementary_figure_2_scanner_correction_trajectories.png
+/manuscript_supplement/figures/03_scanner_upgrade_interval_rates/*
+!/manuscript_supplement/figures/03_scanner_upgrade_interval_rates/make_figure.py
+!/manuscript_supplement/figures/03_scanner_upgrade_interval_rates/supplementary_figure_3_scanner_upgrade_interval_rates.png
+
+# SVG companions are not part of the publication repository.
+*.svg

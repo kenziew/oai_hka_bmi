@@ -1,0 +1,5 @@
+Region	Paired readings	Pearson r	Average Automated (mm)	Average Manual (mm)	Difference (mm)	Automated SRM	Manual SRM
+Medial femur	1,199	0.925	1.84	1.66	0.17	-0.578	-0.455
+Lateral femur	1,199	0.909	2.04	1.93	0.11	-0.064	0.081
+Medial tibia	1,199	0.915	1.90	1.61	0.29	-0.418	-0.371
+Lateral tibia	1,199	0.943	2.43	1.94	0.49	-0.546	-0.393

@@ -1,0 +1,431 @@
+########################################################################
+#  OAI HKA x BMI — STATISTICAL ANALYSIS RESULTS                       #
+#  Generated: 2026-10-28 13:07
+########################################################################
+
+Centering / scaling parameters:
+  HKA:    mean = -1.2653, SD = 3.3598 deg
+  Age:    mean = 62.7570, SD = 9.0750 y
+  BMI:    mean = 28.6662, SD = 4.7700 kg/m2
+  TIME_y: mean = 1.7111 y (centering)
+
+======================================================================
+ALIGNMENT REFERENCE AND CATEGORY DEFINITIONS
+======================================================================
+
+Two different quantities get called 'neutral' and they are not the same.
+The COHORT MEAN is the average alignment of everyone in the study, which
+includes limbs that already have disease. The HEALTHY REFERENCE is the
+mean alignment of limbs with KL grade 0 at baseline and every observed
+follow-up visit in the analytic dataset; missing KL excludes a limb.
+
+  Full cohort        n = 5,930 limbs   mean HKA -1.27 deg   SD 3.36
+  Healthy reference  n = 1,728 limbs   mean HKA -1.02 deg   SD 2.62
+                     (1,197 participants; observed KL grades remained 0
+                     from baseline through observed follow-up)
+
+Categories use the healthy-reference mean and SD. The neutral row is
+-1.02 deg with 2.62 deg steps. The cohort-mean grid is shown for comparison.
+
+               Category Cohort mean, cohort SD Healthy mean, healthy SD
+    Severe varus (3 SD)                  -11.3                     -8.9
+  Moderate varus (2 SD)                   -8.0                     -6.3
+      Mild varus (1 SD)                   -4.6                     -3.6
+              Reference                   -1.3                     -1.0
+     Mild valgus (1 SD)                   +2.1                     +1.6
+ Moderate valgus (2 SD)                   +5.5                     +4.2
+   Severe valgus (3 SD)                   +8.8                     +6.8
+
+########################################################################
+#  PART A: CARTILAGE THICKNESS — LINEAR MIXED-EFFECTS MODELS           #
+########################################################################
+
+======================================================================
+REGION: Medial Femur [3-way TIME x HKA x BMI]
+======================================================================
+
+--- Medial Femur — BMI model (3-way interaction) ---
+
+Fixed Effects:
+ effect                term estimate std.error statistic       df p.value conf.low conf.high
+  fixed         (Intercept)   2.2119    0.0110   200.394 4523.083  <0.001   2.1902    2.2335
+  fixed             TIME_yc  -0.0191    0.0007   -26.474 5193.145  <0.001  -0.0205   -0.0177
+  fixed               HKA_z   0.1491    0.0050    30.012 5979.008  <0.001   0.1393    0.1588
+  fixed               BMI_z  -0.0013    0.0062    -0.210 3420.437   0.834  -0.0134    0.0108
+  fixed               AGE_z  -0.0344    0.0061    -5.668 3199.560  <0.001  -0.0463   -0.0225
+  fixed    SEX_1_MALEFemale  -0.4468    0.0122   -36.536 3230.311  <0.001  -0.4707   -0.4228
+  fixed                 KL1   0.0231    0.0124     1.859 5153.670   0.063  -0.0012    0.0475
+  fixed                 KL2   0.0221    0.0116     1.917 5609.271   0.055  -0.0005    0.0448
+  fixed                 KL3  -0.2646    0.0137   -19.259 5493.891  <0.001  -0.2915   -0.2377
+  fixed                 KL4  -0.7620    0.0203   -37.556 4770.461  <0.001  -0.8017   -0.7222
+  fixed       TIME_yc:HKA_z   0.0132    0.0007    17.979 5247.437  <0.001   0.0117    0.0146
+  fixed       TIME_yc:BMI_z  -0.0070    0.0007    -9.504 5330.840  <0.001  -0.0084   -0.0055
+  fixed         HKA_z:BMI_z   0.0209    0.0049     4.247 6012.743  <0.001   0.0113    0.0306
+  fixed TIME_yc:HKA_z:BMI_z   0.0016    0.0008     2.033 5477.236   0.042   0.0001    0.0031
+
+Random Effects:
+          grp        var1    var2        vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.053553776 0.23141689
+ subject_limb     TIME_yc    <NA> 0.001912945 0.04373723
+ subject_limb (Intercept) TIME_yc 0.003522336 0.34800422
+      subject (Intercept)    <NA> 0.084982789 0.29151808
+     Residual        <NA>    <NA> 0.006151929 0.07843423
+
+N observations: 20841 | Singular: FALSE
+
+Clinical interpretation (BMI):
+  Baseline thickness:          1.9269 mm
+  Annual change at mean:       -0.0191 mm/year [95% CI -0.0205, -0.0177] (0.99% of baseline)
+  Per 1 deg HKA on slope:      0.0039 mm/year
+  Per 1 BMI (kg/m2) on slope:     -0.0015 mm/year
+  3-way (per 1 deg x 1 unit):  0.0001 mm/year
+
+Scenario table (BMI, dHKA=-1 deg varus, dBMI=+1):
+                       Scenario Slope_mm_yr         Slope_95CI Delta_vs_ref Pct_change_vs_ref
+ Reference (mean HKA, mean BMI)     -0.0191 [-0.0205, -0.0177]       0.0000              0.00
+               1 deg more varus     -0.0230 [-0.0245, -0.0215]      -0.0039            -20.54
+                         +1 BMI     -0.0205 [-0.0220, -0.0191]      -0.0015             -7.65
+       1 deg more varus + 1 BMI     -0.0245 [-0.0261, -0.0230]      -0.0055            -28.69
+
+======================================================================
+REGION: Lateral Femur [quadratic HKA (2-way + HKA^2)]
+======================================================================
+
+--- Lateral Femur — BMI model (3-way interaction) ---
+
+Fixed Effects:
+ effect                term estimate std.error statistic       df p.value conf.low conf.high
+  fixed         (Intercept)   2.1238    0.0094   225.353 4431.858  <0.001   2.1053    2.1423
+  fixed             TIME_yc  -0.0022    0.0005    -4.776 5127.161  <0.001  -0.0031   -0.0013
+  fixed               HKA_z  -0.0238    0.0039    -6.114 5536.532  <0.001  -0.0314   -0.0162
+  fixed               BMI_z   0.0280    0.0054     5.141 3282.965  <0.001   0.0173    0.0387
+  fixed               AGE_z  -0.0147    0.0054    -2.725 3155.400   0.006  -0.0252   -0.0041
+  fixed    SEX_1_MALEFemale  -0.2997    0.0108   -27.650 3190.108  <0.001  -0.3210   -0.2785
+  fixed                 KL1   0.0298    0.0095     3.130 4467.004   0.002   0.0111    0.0484
+  fixed                 KL2   0.0784    0.0090     8.729 4963.664  <0.001   0.0608    0.0959
+  fixed                 KL3   0.0430    0.0106     4.042 4830.486  <0.001   0.0221    0.0638
+  fixed                 KL4  -0.0477    0.0154    -3.098 4159.849   0.002  -0.0778   -0.0175
+  fixed       TIME_yc:HKA_z  -0.0027    0.0005    -5.759 5144.842  <0.001  -0.0036   -0.0018
+  fixed       TIME_yc:BMI_z  -0.0007    0.0005    -1.489 5269.247   0.137  -0.0016    0.0002
+  fixed         HKA_z:BMI_z   0.0116    0.0039     2.993 5637.510   0.003   0.0040    0.0192
+  fixed TIME_yc:HKA_z:BMI_z  -0.0004    0.0005    -0.818 5369.522   0.413  -0.0014    0.0006
+
+Random Effects:
+          grp        var1    var2        vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.026808659 0.16373350
+ subject_limb     TIME_yc    <NA> 0.000659848 0.02568751
+ subject_limb (Intercept) TIME_yc 0.001336565 0.31778284
+      subject (Intercept)    <NA> 0.074975212 0.27381602
+     Residual        <NA>    <NA> 0.003332992 0.05773207
+
+N observations: 20839 | Singular: FALSE
+
+
+--- Lateral Femur — BMI model (quadratic HKA) ---
+
+Fixed Effects:
+ effect               term estimate std.error statistic       df p.value conf.low conf.high
+  fixed        (Intercept)   2.1311    0.0095   223.982 4521.816  <0.001   2.1125    2.1498
+  fixed            TIME_yc   0.0009    0.0005     1.788 5170.382   0.074  -0.0001    0.0020
+  fixed              HKA_z  -0.0229    0.0039    -5.866 5550.055  <0.001  -0.0306   -0.0153
+  fixed         I(HKA_z^2)  -0.0093    0.0020    -4.672 4426.746  <0.001  -0.0132   -0.0054
+  fixed              BMI_z   0.0279    0.0054     5.131 3281.657  <0.001   0.0173    0.0386
+  fixed              AGE_z  -0.0147    0.0054    -2.738 3156.619   0.006  -0.0253   -0.0042
+  fixed   SEX_1_MALEFemale  -0.3002    0.0108   -27.687 3192.912  <0.001  -0.3215   -0.2790
+  fixed                KL1   0.0298    0.0095     3.137 4462.899   0.002   0.0112    0.0485
+  fixed                KL2   0.0798    0.0090     8.878 4958.781  <0.001   0.0622    0.0974
+  fixed                KL3   0.0487    0.0108     4.489 4839.631  <0.001   0.0274    0.0700
+  fixed                KL4  -0.0294    0.0168    -1.746 4196.110   0.081  -0.0624    0.0036
+  fixed      TIME_yc:HKA_z  -0.0028    0.0005    -6.063 5075.575  <0.001  -0.0037   -0.0019
+  fixed TIME_yc:I(HKA_z^2)  -0.0032    0.0003   -11.583 5465.377  <0.001  -0.0038   -0.0027
+  fixed      TIME_yc:BMI_z  -0.0005    0.0005    -1.170 5218.587   0.242  -0.0014    0.0004
+  fixed        HKA_z:BMI_z   0.0109    0.0038     2.836 5533.498   0.005   0.0034    0.0185
+
+Random Effects:
+          grp        var1    var2         vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.0266548557 0.16326315
+ subject_limb     TIME_yc    <NA> 0.0006276424 0.02505279
+ subject_limb (Intercept) TIME_yc 0.0012804882 0.31306266
+      subject (Intercept)    <NA> 0.0750315995 0.27391897
+     Residual        <NA>    <NA> 0.0033397277 0.05779038
+
+N observations: 20839 | Singular: FALSE
+
+Clinical interpretation (BMI):
+  Baseline thickness:          1.9908 mm
+  Annual change at mean:       0.0009 mm/year [95% CI -0.0001, 0.0020] (0.05% of baseline)
+  Per 1 deg HKA on slope:      -0.0008 mm/year
+  Per 1 BMI (kg/m2) on slope:     -0.0001 mm/year
+
+Scenario table (BMI, dHKA=-1 deg varus, dBMI=+1):
+                       Scenario Slope_mm_yr        Slope_95CI Delta_vs_ref Pct_change_vs_ref
+ Reference (mean HKA, mean BMI)      0.0009 [-0.0001, 0.0020]       0.0000              0.00
+               1 deg more varus      0.0018  [0.0007, 0.0028]       0.0008             88.04
+                         +1 BMI      0.0008 [-0.0002, 0.0019]      -0.0001            -12.00
+       1 deg more varus + 1 BMI      0.0017  [0.0006, 0.0027]       0.0007             76.04
+
+======================================================================
+REGION: Medial Tibia [3-way TIME x HKA x BMI]
+======================================================================
+
+--- Medial Tibia — BMI model (3-way interaction) ---
+
+Fixed Effects:
+ effect                term estimate std.error statistic       df p.value conf.low conf.high
+  fixed         (Intercept)   2.0384    0.0093   218.046 4431.975  <0.001   2.0201    2.0567
+  fixed             TIME_yc  -0.0135    0.0005   -28.976 5151.437  <0.001  -0.0144   -0.0126
+  fixed               HKA_z   0.0762    0.0037    20.686 5233.362  <0.001   0.0690    0.0835
+  fixed               BMI_z   0.0177    0.0055     3.218 3339.633   0.001   0.0069    0.0284
+  fixed               AGE_z  -0.0421    0.0054    -7.752 3221.125  <0.001  -0.0528   -0.0315
+  fixed    SEX_1_MALEFemale  -0.2975    0.0109   -27.213 3255.780  <0.001  -0.3189   -0.2761
+  fixed                 KL1   0.0249    0.0089     2.797 4240.156   0.005   0.0075    0.0423
+  fixed                 KL2   0.0513    0.0084     6.069 4688.253  <0.001   0.0347    0.0678
+  fixed                 KL3  -0.0475    0.0100    -4.754 4567.733  <0.001  -0.0671   -0.0279
+  fixed                 KL4  -0.3452    0.0143   -24.073 3986.892  <0.001  -0.3733   -0.3171
+  fixed       TIME_yc:HKA_z   0.0087    0.0005    18.336 5168.324  <0.001   0.0078    0.0096
+  fixed       TIME_yc:BMI_z  -0.0012    0.0005    -2.450 5294.512   0.014  -0.0021   -0.0002
+  fixed         HKA_z:BMI_z   0.0121    0.0037     3.305 5348.724  <0.001   0.0049    0.0193
+  fixed TIME_yc:HKA_z:BMI_z   0.0018    0.0005     3.663 5394.309  <0.001   0.0008    0.0028
+
+Random Effects:
+          grp        var1    var2         vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.0220662395 0.14854710
+ subject_limb     TIME_yc    <NA> 0.0006822361 0.02611965
+ subject_limb (Intercept) TIME_yc 0.0012133165 0.31271059
+      subject (Intercept)    <NA> 0.0792256968 0.28147060
+     Residual        <NA>    <NA> 0.0034633554 0.05885028
+
+N observations: 20843 | Singular: FALSE
+
+Clinical interpretation (BMI):
+  Baseline thickness:          1.8901 mm
+  Annual change at mean:       -0.0135 mm/year [95% CI -0.0144, -0.0126] (0.71% of baseline)
+  Per 1 deg HKA on slope:      0.0026 mm/year
+  Per 1 BMI (kg/m2) on slope:     -0.0002 mm/year
+  3-way (per 1 deg x 1 unit):  0.0001 mm/year
+
+Scenario table (BMI, dHKA=-1 deg varus, dBMI=+1):
+                       Scenario Slope_mm_yr         Slope_95CI Delta_vs_ref Pct_change_vs_ref
+ Reference (mean HKA, mean BMI)     -0.0135 [-0.0144, -0.0126]       0.0000              0.00
+               1 deg more varus     -0.0161 [-0.0171, -0.0151]      -0.0026            -19.15
+                         +1 BMI     -0.0138 [-0.0147, -0.0128]      -0.0002             -1.80
+       1 deg more varus + 1 BMI     -0.0165 [-0.0174, -0.0155]      -0.0029            -21.79
+
+======================================================================
+REGION: Lateral Tibia [quadratic HKA (2-way + HKA^2)]
+======================================================================
+
+--- Lateral Tibia — BMI model (3-way interaction) ---
+
+Fixed Effects:
+ effect                term estimate std.error statistic       df p.value conf.low conf.high
+  fixed         (Intercept)   2.6636    0.0137   194.714 4488.900  <0.001   2.6368    2.6905
+  fixed             TIME_yc  -0.0229    0.0006   -39.566 5035.748  <0.001  -0.0241   -0.0218
+  fixed               HKA_z  -0.1360    0.0056   -24.224 5492.605  <0.001  -0.1470   -0.1250
+  fixed               BMI_z   0.0224    0.0080     2.813 3387.507   0.005   0.0068    0.0380
+  fixed               AGE_z  -0.0806    0.0078   -10.274 3214.146  <0.001  -0.0960   -0.0652
+  fixed    SEX_1_MALEFemale  -0.3831    0.0158   -24.267 3248.602  <0.001  -0.4141   -0.3522
+  fixed                 KL1  -0.0285    0.0136    -2.098 4441.314   0.036  -0.0551   -0.0019
+  fixed                 KL2  -0.0722    0.0128    -5.621 4916.936  <0.001  -0.0973   -0.0470
+  fixed                 KL3  -0.2844    0.0152   -18.702 4786.111  <0.001  -0.3142   -0.2546
+  fixed                 KL4  -0.6236    0.0220   -28.400 4149.269  <0.001  -0.6666   -0.5806
+  fixed       TIME_yc:HKA_z  -0.0067    0.0006   -11.313 5050.144  <0.001  -0.0078   -0.0055
+  fixed       TIME_yc:BMI_z   0.0000    0.0006     0.065 5177.449   0.948  -0.0011    0.0012
+  fixed         HKA_z:BMI_z   0.0081    0.0056     1.451 5585.895   0.147  -0.0028    0.0191
+  fixed TIME_yc:HKA_z:BMI_z   0.0007    0.0006     1.151 5273.597   0.250  -0.0005    0.0019
+
+Random Effects:
+          grp        var1    var2        vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.056807796 0.23834386
+ subject_limb     TIME_yc    <NA> 0.001047507 0.03236522
+ subject_limb (Intercept) TIME_yc 0.003188927 0.41339201
+      subject (Intercept)    <NA> 0.160765866 0.40095619
+     Residual        <NA>    <NA> 0.005400315 0.07348684
+
+N observations: 20843 | Singular: FALSE
+
+
+--- Lateral Tibia — BMI model (quadratic HKA) ---
+
+Fixed Effects:
+ effect               term estimate std.error statistic       df p.value conf.low conf.high
+  fixed        (Intercept)   2.6740    0.0138   193.738 4581.575  <0.001   2.6469    2.7010
+  fixed            TIME_yc  -0.0198    0.0007   -29.577 5111.254  <0.001  -0.0211   -0.0185
+  fixed              HKA_z  -0.1345    0.0056   -23.854 5514.847  <0.001  -0.1455   -0.1234
+  fixed         I(HKA_z^2)  -0.0131    0.0029    -4.546 4394.091  <0.001  -0.0187   -0.0074
+  fixed              BMI_z   0.0223    0.0079     2.802 3383.878   0.005   0.0067    0.0378
+  fixed              AGE_z  -0.0807    0.0078   -10.296 3213.360  <0.001  -0.0960   -0.0653
+  fixed   SEX_1_MALEFemale  -0.3840    0.0158   -24.341 3249.427  <0.001  -0.4149   -0.3531
+  fixed                KL1  -0.0284    0.0136    -2.090 4441.946   0.037  -0.0550   -0.0018
+  fixed                KL2  -0.0702    0.0129    -5.462 4918.110  <0.001  -0.0955   -0.0450
+  fixed                KL3  -0.2764    0.0155   -17.807 4800.109  <0.001  -0.3068   -0.2460
+  fixed                KL4  -0.5977    0.0240   -24.873 4186.656  <0.001  -0.6448   -0.5506
+  fixed      TIME_yc:HKA_z  -0.0067    0.0006   -11.497 5015.073  <0.001  -0.0078   -0.0056
+  fixed TIME_yc:I(HKA_z^2)  -0.0033    0.0004    -9.280 5403.510  <0.001  -0.0040   -0.0026
+  fixed      TIME_yc:BMI_z   0.0002    0.0006     0.309 5159.225   0.757  -0.0010    0.0013
+  fixed        HKA_z:BMI_z   0.0051    0.0055     0.928 5489.637   0.353  -0.0057    0.0159
+
+Random Effects:
+          grp        var1    var2        vcov      sdcor
+ subject_limb (Intercept)    <NA> 0.056596787 0.23790079
+ subject_limb     TIME_yc    <NA> 0.001015567 0.03186796
+ subject_limb (Intercept) TIME_yc 0.003104253 0.40945567
+      subject (Intercept)    <NA> 0.160417127 0.40052107
+     Residual        <NA>    <NA> 0.005405915 0.07352493
+
+N observations: 20843 | Singular: FALSE
+
+Clinical interpretation (BMI):
+  Baseline thickness:          2.3888 mm
+  Annual change at mean:       -0.0198 mm/year [95% CI -0.0211, -0.0185] (0.83% of baseline)
+  Per 1 deg HKA on slope:      -0.0020 mm/year
+  Per 1 BMI (kg/m2) on slope:     0.0000 mm/year
+
+Scenario table (BMI, dHKA=-1 deg varus, dBMI=+1):
+                       Scenario Slope_mm_yr         Slope_95CI Delta_vs_ref Pct_change_vs_ref
+ Reference (mean HKA, mean BMI)     -0.0198 [-0.0211, -0.0185]       0.0000              0.00
+               1 deg more varus     -0.0178 [-0.0191, -0.0164]       0.0020             10.09
+                         +1 BMI     -0.0197 [-0.0211, -0.0184]       0.0000              0.19
+       1 deg more varus + 1 BMI     -0.0177 [-0.0191, -0.0164]       0.0020             10.28
+
+======================================================================
+TABLE 2: COMPOUNDING EFFECTS OF BMI AND ALIGNMENT
+         (Medial compartments, 3-way interaction BMI models)
+======================================================================
+
+Percent columns show each coefficient's contribution relative to the
+reference thinning rate and sum to Total_pct. Extra_mm_yr and Extra_95CI
+report the corresponding rate difference and its Wald confidence interval.
+
+       Region  Increase BMI_Effect_pct Varus_Effect_pct Inter_Effect_pct Total_pct Thinning_mm_yr      Thinning_95CI Ratio_to_ref Extra_mm_yr         Extra_95CI
+ Medial Femur Reference              -                -                -         -        -0.0191 [-0.0205, -0.0177]        1.00x           -                  -
+                +1 Unit          7.6 %           20.5 %            0.5 %    28.7 %        -0.0245 [-0.0261, -0.0230]        1.29x     -0.0055 [-0.0060, -0.0050]
+                +2 Unit         15.3 %           41.1 %            2.0 %    58.4 %        -0.0302 [-0.0320, -0.0284]        1.58x     -0.0111 [-0.0122, -0.0101]
+                +5 Unit         38.2 %          102.7 %           12.7 %   153.6 %        -0.0484 [-0.0520, -0.0447]        2.54x     -0.0293 [-0.0327, -0.0259]
+ Medial Tibia Reference              -                -                -         -        -0.0135 [-0.0144, -0.0126]        1.00x           -                  -
+                +1 Unit          1.8 %           19.1 %            0.8 %    21.8 %        -0.0165 [-0.0174, -0.0155]        1.22x     -0.0029 [-0.0033, -0.0026]
+                +2 Unit          3.6 %           38.3 %            3.4 %    45.3 %        -0.0196 [-0.0208, -0.0185]        1.45x     -0.0061 [-0.0068, -0.0054]
+                +5 Unit          9.0 %           95.7 %           21.0 %   125.8 %        -0.0305 [-0.0329, -0.0281]        2.26x     -0.0170 [-0.0192, -0.0148]
+
+  Medial Femur — 3-way interaction at +1 unit: 0.51 % of reference rate (0.0001 mm/year per 1 deg x 1 kg/m2)
+  Medial Tibia — 3-way interaction at +1 unit: 0.84 % of reference rate (0.0001 mm/year per 1 deg x 1 kg/m2)
+
+======================================================================
+LATERAL: PREDICTED THINNING RATE ACROSS HKA (quadratic model, mean BMI)
+         (U-shape: rate accelerates toward the alignment extremes)
+======================================================================
+
+        Region HKA_deg Rate_mm_yr          Rate_95CI
+ Lateral Femur    -9.6    -0.0120 [-0.0157, -0.0083]
+                  -6.7    -0.0030 [-0.0049, -0.0011]
+                  -5.5    -0.0007  [-0.0021, 0.0008]
+                  -3.4     0.0014   [0.0003, 0.0025]
+                  -1.2     0.0009  [-0.0001, 0.0019]
+                   0.9    -0.0022 [-0.0033, -0.0011]
+                   2.7    -0.0068 [-0.0082, -0.0054]
+                   4.0    -0.0113 [-0.0132, -0.0095]
+                   7.3    -0.0271 [-0.0310, -0.0232]
+
+        Region HKA_deg Rate_mm_yr          Rate_95CI
+ Lateral Tibia    -9.6    -0.0233 [-0.0280, -0.0186]
+                  -6.7    -0.0175 [-0.0199, -0.0151]
+                  -5.5    -0.0165 [-0.0184, -0.0147]
+                  -3.4    -0.0168 [-0.0182, -0.0154]
+                  -1.2    -0.0199 [-0.0212, -0.0186]
+                   0.9    -0.0254 [-0.0268, -0.0241]
+                   2.7    -0.0322 [-0.0340, -0.0305]
+                   4.0    -0.0383 [-0.0407, -0.0360]
+                   7.3    -0.0582 [-0.0631, -0.0532]
+
+########################################################################
+# PART C: TOTAL KNEE REPLACEMENT — BASELINE-RELATIVE BINARY WINDOWS    #
+########################################################################
+
+Primary endpoint: recorded TKR within 5 years after limb baseline.
+Secondary endpoint: recorded TKR within 10 years after limb baseline.
+TKR events require confirmation of total replacement.
+HKA reference: -1.020603877314815 degrees, the mean in 1728 limbs from 1197 participants with KL 0 at every matched analytic visit and no missing KL.
+The reference subgroup supplies only the angle. All eligible limbs enter the TKR models.
+Figure 4 presents 5 years in panel A and 10 years in panel B.
+Full-cohort baseline means and SDs for standardization (full precision):
+              HKA_dev               BMI             AGE_Y
+mean 2.60793361497564 28.66620573355818 62.75699831365936
+SD   2.13202469905788  4.77003648203804  9.07498451783724
+Twenty limbs with self-reported replacement without confirmation or pending adjudication are excluded from both TKR analyses. They remain in the cartilage cohort.
+SUPPORT reports mutually exclusive unconfirmed-report and early-censoring exclusions.
+A negative requires event-free observation through the horizon; early censoring is unknown and excluded.
+A later recorded TKR establishes negative status at an earlier horizon. Last clinical contact is a proxy for ascertainment, not a confirmed limb-specific negative assessment.
+Keeping early events while excluding early-censored non-events creates outcome-dependent inclusion; ordinary complete-outcome logistic odds ratios are not automatically unbiased full-cohort fixed-horizon estimates.
+Administrative cutoff: 16 years after OAI enrollment
+
+SUPPORT
+ horizon_years eligible_limbs events known_negatives excluded_unconfirmed unknown_early_censoring total_excluded case_baseline_visits control_baseline_visits model_status
+             5           5507    190            5317                   20                     403            423   V01, V03, V05, V06      V01, V03, V05, V06       Fitted
+            10           4155    405            3750                   20                    1755           1775   V01, V03, V05, V06      V01, V03, V05, V06       Fitted
+
+PRIMARY 5-YEAR MODELS
+Full interaction model
+ Term        Standardized beta [95% CI] Natural-unit OR [95% CI] p value
+ (Intercept) -5.6294 [-6.3550, -4.9038] —                        <0.001
+ HKA_z       0.2237 [0.0878, 0.3595]    1.11 [1.04, 1.18]        0.001
+ BMI_z       0.1580 [-0.0053, 0.3213]   1.03 [1.00, 1.07]        0.058
+ AGE_z       0.1471 [-0.0383, 0.3325]   1.02 [1.00, 1.04]        0.120
+ SEXFemale   0.4378 [0.0664, 0.8093]    1.55 [1.07, 2.25]        0.021
+ KL1         0.4687 [-0.5559, 1.4934]   1.60 [0.57, 4.45]        0.370
+ KL2         1.7181 [0.9226, 2.5137]    5.57 [2.52, 12.35]       <0.001
+ KL3         2.6731 [1.8935, 3.4526]    14.48 [6.64, 31.58]      <0.001
+ KL4         4.0640 [3.2470, 4.8810]    58.21 [25.71, 131.76]    <0.001
+ HKA_z:BMI_z -0.0487 [-0.1533, 0.0559]  1.00 [0.99, 1.01]        0.361
+Reduced main-effects model
+ Term        Standardized beta [95% CI] Natural-unit OR [95% CI] p value
+ (Intercept) -5.6419 [-6.3684, -4.9154] —                        <0.001
+ HKA_z       0.2199 [0.0856, 0.3542]    1.11 [1.04, 1.18]        0.001
+ BMI_z       0.1261 [-0.0353, 0.2875]   1.03 [0.99, 1.06]        0.126
+ AGE_z       0.1502 [-0.0348, 0.3353]   1.02 [1.00, 1.04]        0.111
+ SEXFemale   0.4479 [0.0765, 0.8193]    1.57 [1.08, 2.27]        0.018
+ KL1         0.4770 [-0.5464, 1.5005]   1.61 [0.58, 4.48]        0.361
+ KL2         1.7307 [0.9358, 2.5256]    5.64 [2.55, 12.50]       <0.001
+ KL3         2.6897 [1.9111, 3.4683]    14.73 [6.76, 32.08]      <0.001
+ KL4         4.0771 [3.2600, 4.8942]    58.97 [26.05, 133.51]    <0.001
+
+SECONDARY 10-YEAR MODELS
+Full interaction model
+ Term        Standardized beta [95% CI] Natural-unit OR [95% CI] p value
+ (Intercept) -4.5093 [-5.0621, -3.9565] —                        <0.001
+ HKA_z       0.2939 [0.1792, 0.4087]    1.15 [1.09, 1.21]        <0.001
+ BMI_z       0.1347 [-0.0088, 0.2781]   1.03 [1.00, 1.06]        0.066
+ AGE_z       0.1652 [0.0200, 0.3104]    1.02 [1.00, 1.03]        0.026
+ SEXFemale   0.1822 [-0.1090, 0.4733]   1.20 [0.90, 1.61]        0.220
+ KL1         1.0874 [0.4290, 1.7457]    2.97 [1.54, 5.73]        0.001
+ KL2         1.9031 [1.3093, 2.4970]    6.71 [3.70, 12.15]       <0.001
+ KL3         3.2207 [2.6484, 3.7930]    25.05 [14.13, 44.39]     <0.001
+ KL4         4.4667 [3.8284, 5.1049]    87.07 [45.99, 164.83]    <0.001
+ HKA_z:BMI_z -0.0544 [-0.1543, 0.0454]  0.99 [0.98, 1.00]        0.286
+Reduced main-effects model
+ Term        Standardized beta [95% CI] Natural-unit OR [95% CI] p value
+ (Intercept) -4.5168 [-5.0702, -3.9633] —                        <0.001
+ HKA_z       0.2862 [0.1739, 0.3985]    1.14 [1.08, 1.21]        <0.001
+ BMI_z       0.1139 [-0.0263, 0.2541]   1.02 [0.99, 1.05]        0.111
+ AGE_z       0.1689 [0.0243, 0.3136]    1.02 [1.00, 1.04]        0.022
+ SEXFemale   0.1885 [-0.1010, 0.4780]   1.21 [0.90, 1.61]        0.202
+ KL1         1.0920 [0.4337, 1.7503]    2.98 [1.54, 5.76]        0.001
+ KL2         1.9081 [1.3135, 2.5027]    6.74 [3.72, 12.22]       <0.001
+ KL3         3.2330 [2.6609, 3.8050]    25.35 [14.31, 44.93]     <0.001
+ KL4         4.4763 [3.8379, 5.1147]    87.91 [46.43, 166.45]    <0.001
+
+NATURAL-UNIT SUMMARY
+
+5 years (Primary): 5507 limbs, 190 confirmed TKRs (3.5%).
+HKA deviation per degree: OR 1.11 (95% CI 1.04–1.18), p 0.001
+BMI per kg/m2: OR 1.03 (95% CI 0.99–1.06), p 0.126
+HKA deviation x BMI interaction p 0.361
+Five-degree deviation: OR 1.67 (95% CI 1.22–2.29).
+
+10 years (Secondary): 4155 limbs, 405 confirmed TKRs (9.7%).
+HKA deviation per degree: OR 1.14 (95% CI 1.08–1.21), p <0.001
+BMI per kg/m2: OR 1.02 (95% CI 0.99–1.05), p 0.111
+HKA deviation x BMI interaction p 0.286
+Five-degree deviation: OR 1.96 (95% CI 1.50–2.55).
+########################################################################
+#  END OF ANALYSIS OUTPUT                                              #
+########################################################################

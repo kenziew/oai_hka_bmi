@@ -1,0 +1,9 @@
+Region	Cohort	Limbs	Participants	MRI observations	Estimate (95% CI)	p value
+Medial Femur	Full cohort	5,930	3,191	20,841	+0.0016 [+0.0001, +0.0031]	0.042
+Baseline KL = 0	2,010	1,381	6,796	+0.0039 [+0.0017, +0.0062]	<0.001
+Medial Tibia	Full cohort	5,930	3,191	20,843	+0.0018 [+0.0008, +0.0028]	<0.001
+Baseline KL = 0	2,010	1,381	6,797	+0.0024 [+0.0008, +0.0040]	0.003
+Lateral Femur	Full cohort	5,930	3,191	20,839	-0.0032 [-0.0038, -0.0027]	<0.001
+Baseline KL = 0	2,010	1,381	6,795	+0.0010 [-0.0001, +0.0021]	0.077
+Lateral Tibia	Full cohort	5,930	3,191	20,843	-0.0033 [-0.0040, -0.0026]	<0.001
+Baseline KL = 0	2,010	1,381	6,797	-0.0025 [-0.0042, -0.0008]	0.004

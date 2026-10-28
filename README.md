@@ -1,52 +1,55 @@
-# OAI Hip-Knee-Angle x BMI — Cartilage Thickness Analysis
+# OAI Hip–Knee–Ankle × BMI — Cartilage Thickness Analysis
 
-Longitudinal analysis of how lower-limb alignment (HKA) and body mass index (BMI) interact to influence articular cartilage thinning and total knee replacement (TKR) risk, using data from the Osteoarthritis Initiative (OAI).
+Longitudinal analysis of how lower-limb alignment (Hip–Knee–Ankle angle) and body mass index (BMI) interact to influence articular cartilage thinning and total knee replacement (TKR) risk using data from the Osteoarthritis Initiative (OAI).
 
-## Repository Structure
+## Repository structure
 
-```
-.
-├── dataset.csv          # Final analysis dataset (subject x limb x timepoint)
-├── long_KL.csv          # Longitudinal KL grades (used to identify KL0-stable reference subgroup)
-├── 01_demographics.R    # Cohort demographics, descriptive statistics, reference thinning rates
-├── 02_analysis.R        # All statistical models (LME + logistic regression)
-├── output/              # Generated results (text files)
-└── xarchive/            # Archived original scripts (safe to delete after verification)
-```
+### `updated_analyses/`
 
-## Scripts
+- `dataset_corrected.csv`: primary cartilage analysis dataset
+- `dataset.csv`: uncorrected cartilage sensitivity dataset
+- `tkr_followup.csv`: linked limb-level TKR outcomes
+- `01_demographics.R`: cohort characteristics
+- `02_analysis.R`: primary cartilage and TKR analyses
+- `03_figures.R`: main publication figures
+- `output/`: main text results and figures
+- `regenerate_all.py`: released-cohort CSV-to-output workflow
+
+### `manuscript_supplement/`
+
+- `tables/01_...` through `tables/15_...`: supplementary table code and outputs
+- `figures/01_...` through `figures/06_...`: supplementary figure code and outputs
+
+Each numbered folder contains the code for its publication output beside the resulting `.txt` or `.png` file.
+
+## Main scripts
 
 ### `01_demographics.R`
-Cohort descriptives including sample size, sex/age distributions, BMI and alignment group counts, cross-tabulations, KL grade distribution, TKR incidence, and reference subgroup thinning rates. Writes all output to `output/demographics_results.txt`.
+
+Generates cohort demographics and descriptive statistics.
 
 ### `02_analysis.R`
-All statistical models reported in the manuscript:
-- **Part A** — Linear mixed-effects models for cartilage thickness change across four regions. Medial compartments use 3-way interaction (TIME x HKA x BMI/Weight); lateral compartments use 2-way interactions (TIME x HKA + TIME x BMI/Weight), as the 3-way term was not significant.
-- **Part B** — Logistic regression (GLMM) for TKR risk as a function of HKA malalignment and BMI, with odds ratios converted to per-1-unit scale.
 
-Writes all output to `output/analysis_results.txt`.
+Fits the longitudinal cartilage-thickness and TKR models and writes the main statistical results.
 
-## How to Run
+### `03_figures.R`
 
-1. Open R (>= 4.0).
-2. Install dependencies: `install.packages(c("lme4", "lmerTest", "dplyr", "tidyr", "broom.mixed"))`
-3. Open and run each script in order (scripts auto-detect their own directory):
-   ```r
-   source("01_demographics.R")
-   source("02_analysis.R")
-   ```
-4. Results appear in `output/`.
+Generates the main publication figures.
 
-## Data
+## How to run
 
-`dataset.csv` contains one row per subject-limb-timepoint with columns:
-- `subject`, `limb`, `timepoint`, `time_since_baseline` — identifiers and timing
-- `true_mr_measurement` — actual MR measurement source (may differ from `timepoint` for imputed values)
-- `SEX_1_MALE`, `AGE_Y`, `WEIGHT_KG`, `BMI` — demographics
-- `KL` — Kellgren-Lawrence OA grade
-- `knee_replacement` — TKR indicator (0/1)
-- `AVG_HKA` — average hip-knee-ankle angle (degrees; negative = varus)
-- `medWBFC_mean_thickness_mm_NSM95`, `latWBFC_mean_thickness_mm_NSM95` — femoral cartilage thickness
-- `medTC_mean_thickness_mm_NSM95`, `latTC_mean_thickness_mm_NSM95` — tibial cartilage thickness
+From the repository root, run the released-cohort workflow:
 
-`long_KL.csv` contains longitudinal Kellgren-Lawrence grades per limb per visit (columns: `subject`, `limb`, `timepoint`, `kl`). Used to identify the radiographically healthy reference subgroup (limbs maintaining KL 0 throughout all visits).
+```sh
+python3 updated_analyses/regenerate_all.py
+```
+
+The main analyses can also be run separately:
+
+```sh
+Rscript updated_analyses/01_demographics.R
+Rscript updated_analyses/02_analysis.R
+Rscript updated_analyses/03_figures.R
+```
+
+Generated main results are written to `updated_analyses/output/`. Supplementary results are written beside their code in the corresponding numbered table or figure folder.

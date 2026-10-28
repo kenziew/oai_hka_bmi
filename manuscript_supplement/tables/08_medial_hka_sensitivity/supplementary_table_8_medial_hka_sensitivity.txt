@@ -1,0 +1,4 @@
+Medial tibial HKA sensitivity
+Term	Linear β [95% CI]	p value	Quadratic β [95% CI]	p value
+BMI x HKA x time	0.0018 [0.0008, 0.0028]	<0.001	0.0015 [0.0005, 0.0025]	0.003
+HKA² x time	Not included	—	−0.0019 [−0.0025, −0.0013]	<0.001

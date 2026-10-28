@@ -1,0 +1,5 @@
+Region	Effect	Raw P	BH-FDR P	FDR < 0.05
+Medial femur	time x BMI x HKA	0.042	0.042	Yes
+Medial tibia	time x BMI x HKA	<0.001	<0.001	Yes
+Lateral femur	time x HKA²	<0.001	<0.001	Yes
+Lateral tibia	time x HKA²	<0.001	<0.001	Yes
