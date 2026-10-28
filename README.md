@@ -22,6 +22,11 @@ Longitudinal analysis of how lower-limb alignment (Hip–Knee–Ankle angle) and
 
 Each numbered folder contains the code for its publication output beside the resulting `.txt` or `.png` file.
 
+## Data
+
+- `updated_analyses/dataset_corrected.csv` is the primary analysis dataset. The MRI scanner-platform correction has been applied to its four cartilage thickness outcomes.
+- `updated_analyses/dataset.csv` is the uncorrected sensitivity dataset, before applying the scanner-platform correction. It contains the same cohort, visits, identifiers, and covariates; only the four cartilage thickness outcomes differ.
+
 ## Main scripts
 
 ### `01_demographics.R`
